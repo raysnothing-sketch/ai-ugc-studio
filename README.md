@@ -1,82 +1,43 @@
-# AI UGC Studio — Personal Edition (v1.0)
+﻿# AI UGC Studio
 
-Application web privée et plateforme intégrée de production marketing assistée par IA conçue pour un directeur créatif & créateur vidéo indépendant (**Rayan**).
+Private web application for AI-assisted marketing content production.
 
-![AI UGC Studio](/banner.jpg)
+## For recruiters (DE/EN)
 
----
+- **Role/Focus**: Full-stack product engineering (Next.js/TypeScript), secure backend patterns, AI/media workflow integration.
+- **What I built**: a single platform combining product analysis, script generation, UGC/cinematic workflows, creative assets, client/project tracking, and business modules.
+- **Engineering highlights**: Zod validation, HMAC-SHA256 session handling, IP rate limiting, upload magic-byte checks, Drizzle/Turso persistence, Cloudflare R2 media storage, Remotion 9:16 compositions.
 
-## 🌟 Modules Métier Intégrés
+## Features (from implemented modules)
 
-1. **Dashboard Overview** :
-   - Indicateurs d'activité en temps réel : clients actifs, projets en cours, campagnes créées et revenus mensuels.
-   - Bandeau panoramique **Product-to-Ad** avec direction artistique or métallisé et noir obsidienne.
-   - Widgets Projets récents, Tâches prioritaires interactives et Journal d'activités.
+- **Dashboard**: active clients/projects/campaigns/revenue indicators, recent projects, priority tasks, activity log.
+- **Marketing Intelligence**: multi-source input (URL, description, image, document) and structured marketing dossier generation.
+- **Client & Project Manager**: client records, project tracking, deliverables/budgets, synced API data.
+- **AI UGC Studio**: 4-step flow (Script -> Actor -> Customization -> Preview), 6 UGC formats, script editor, Remotion 9:16 preview with captions.
+- **Cinematic Video Studio**: 4-step flow (Concept -> Preproduction -> Generation -> Editing), storyboard/camera/lighting prompts.
+- **Creative Studio & Brand Kit**: ad visual generation (1:1, 9:16, 16:9), brand palette/typography/tone.
+- **Social Media Manager**: editorial calendar, publication pipeline, caption/hashtag generation.
+- **Freelance Business Manager**: quotes, invoices, payments, services, revenue tracking.
+- **Portfolio & Delivery**: gallery, secure sharing links, client delivery packs.
+- **Product-to-Ad workflow**: orchestrated pipeline from product extraction to script/TTS/video generation and packaging.
 
-2. **Marketing Intelligence** :
-   - Entrées multi-sources : *URL produit*, *Description*, *Image*, *Document*.
-   - Analyseur dynamique et dossier marketing structuré complet : caractéristiques, angles commerciaux, segmentation d'audience et analyse concurrentielle.
+## Tech stack
 
-3. **Client & Project Manager** :
-   - Fiches clients complètes avec contacts, historique de facturation et notes confidentielles.
-   - Gestionnaire de projets Kanban / Liste avec livrables contractuels, budgets et suivi d'avancement synchronisé avec l'API.
+- **Frontend/Server**: Next.js 15.5.29 (App Router), React 18.3.1, TypeScript 5.6
+- **Validation/Security**: Zod 4, HMAC-SHA256 sessions, rate limiting, upload magic-byte validation
+- **Data/Storage**: LibSQL/Turso, Drizzle ORM, Cloudflare R2
+- **Video**: Remotion Player & React compositions (9:16)
+- **AI providers**: HeyGen v2, ElevenLabs, OpenAI TTS, Runway, MuseTalk
 
-4. **AI UGC Studio (Cœur de Production)** :
-   - Stepper interactif en 4 étapes : `Script` → `Acteur` → `Personnalisation` → `Aperçu`.
-   - 6 formats de vidéo UGC : *Product Review*, *Testimonial*, *Unboxing*, *Démonstration*, *Storytelling*, *Lifestyle*.
-   - Éditeur de scripts avec compteur de caractères et variantes IA.
-   - Player Remotion 9:16 avec sous-titres incrustés et prévisualisation vidéo.
-
-5. **Cinematic Video Studio** :
-   - Stepper 4 étapes : `Concept` → `Préproduction` → `Génération` → `Montage`.
-   - Storyboard dynamique avec plans caméra, éclairage et prompts IA cinématiques.
-
-6. **Creative Studio & Brand Kit** :
-   - Générateur de visuels publicitaires IA aux formats 1:1 Carré, 9:16 Vertical et 16:9 Bannière.
-   - Module Brand Kit complet : palette officielle or & obsidienne, typographies et ton de marque.
-
-7. **Social Media Manager** :
-   - Calendrier éditorial et pipeline de publication (TikTok, Instagram, LinkedIn).
-   - Générateur de légendes et hashtags optimisés.
-
-8. **Freelance Business Manager (Gestion Commerciale)** :
-   - Devis, Factures, Paiements et Prestations conformes aux normes européennes.
-   - Graphique de suivi du chiffre d'affaires.
-
-9. **Portfolio & Livraison Client** :
-   - Galerie de réalisations haute définition.
-   - Liens de partage sécurisés et packs de livraison clients.
-
-10. **Workflow Product-to-Ad (Moteur Orchestré)** :
-    - Assistant pas à pas orchestrant le pipeline publicitaire complet : extraction produit, génération de scripts ciblés, synthèse vocale neuronale (ElevenLabs/OpenAI), génération vidéo (HeyGen) et packaging automatique dans le studio.
-
----
-
-## 🛠️ Stack Technique
-
-- **Frontend & Serveur :** Next.js 15.5.29 (App Router), React 18.3.1, TypeScript 5.6
-- **Validation :** Zod 4
-- **Sécurité :** Sessions cryptographiques HMAC-SHA256, protection anti-force brute (rate limiting IP), validation Magic Bytes sur uploads
-- **Style & Design System :** Tailwind CSS, Thème Noir Obsidienne (`#07080a`) et Or Métallisé (`#d4af37`, `#e5b869`)
-- **Base de données :** LibSQL / Turso avec ORM Drizzle et persistance résiliente
-- **Stockage Médias :** Cloudflare R2 (API S3 compatible)
-- **Moteur Vidéo :** Remotion Player & Compositions React 9:16
-- **Fournisseurs IA :** HeyGen v2, ElevenLabs, OpenAI TTS, Runway, MuseTalk avec bouclier anti-débit persistant
-
----
-
-## 🚀 Démarrage
+## Local development
 
 ```bash
-# Installation des dépendances
 npm install
-
-# Lancer en développement
 npm run dev
-
-# Compiler pour la production
 npm run build
-
-# Démarrer en production
 npm start
 ```
+
+## Notes for German recruiters
+
+Dieses Projekt zeigt praxisnahe Full-Stack-Entwicklung mit Fokus auf produktionsnahe Workflows, Sicherheit am Backend (Validierung, Session-Handling, Rate Limiting, Upload-Prüfungen) und Integration externer KI-/Media-Dienste. Die Beschreibung oben ist bewusst faktenbasiert und orientiert sich an den im Repository dokumentierten Modulen und Technologien.
